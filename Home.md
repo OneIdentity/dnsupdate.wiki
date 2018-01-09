@@ -4,4 +4,4 @@ Although AD comes with a integrated DHCP and DNS servers, some sites run their o
 
 The **dnsupdate** tool, provided below, performs just this communication. It automatically and securely informs Active Directory's DNS server of IP address changes of the host due to DHCP lease acquisition and renewal.
 
-Because **dnsupdate **uses Kerberos to authenticate itself to the DNS server, only the computer joined with that name can update its record.
+Because **dnsupdate** uses Kerberos to authenticate itself to the DNS server, only the computer joined with that name can update its record.
