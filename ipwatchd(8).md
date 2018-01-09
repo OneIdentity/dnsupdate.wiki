@@ -69,7 +69,7 @@ FILES
        /Library/LaunchDaemons/com.quest.rc.ipwatchd.plist
 
 SEE ALSO
-       dnsupdate(8), launchd(8), (http://rc.quest.com/topics/ddns/)
+       dnsupdate(8), launchd(8), http://rc.quest.com/topics/ddns/
 
 AUTHORS
        One Identity, LLC.
