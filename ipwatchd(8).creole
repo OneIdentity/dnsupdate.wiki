@@ -1,5 +1,5 @@
+```manual
 IPWATCHD(8)                                                        IPWATCHD(8)
-
 
 
 NAME
@@ -78,3 +78,4 @@ AUTHORS
 
 
                                                                    IPWATCHD(8)
+```
