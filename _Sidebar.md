@@ -1,1 +1,1 @@
-[Change Log](../blob/master/CHANGES)
+**[Change Log](../blob/master/CHANGES)**
