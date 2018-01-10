@@ -1,0 +1,1 @@
+[Troubleshooting common problems with Dynamic DNS](troubleshooting.php)
