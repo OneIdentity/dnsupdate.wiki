@@ -1,1 +1,1 @@
-[Troubleshooting common problems with Dynamic DNS](troubleshooting.php)
+[Troubleshooting common problems with Dynamic DNS](Troubleshooting)
