@@ -70,6 +70,7 @@ This fragment is 'sourced' from another shell script, that is part of the system
 We install a daemon process (_ipwatchd_) which is woken by [Apple's System Configuration framework (SC)](https://developer.apple.com/documentation/systemconfiguration) when a network interface address is changed.
 
 Our _ipwatchd_ daemon is run at startup by placing a configuration file into the _/Library/LaunchDaemons_ directory and loading it with _launchctl_.
+
 `# launchctl load /Library/LaunchDaemons/com.quest.rc.ipwatchd.plist`
 `# launchctl start com.quest.rc.ipwatchd`
 
