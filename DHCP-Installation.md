@@ -72,6 +72,7 @@ We install a daemon process (_ipwatchd_) which is woken by [Apple's System Confi
 Our _ipwatchd_ daemon is run at startup by placing a configuration file into the _/Library/LaunchDaemons_ directory and loading it with _launchctl_.
 
 `# launchctl load /Library/LaunchDaemons/com.quest.rc.ipwatchd.plist`
+
 `# launchctl start com.quest.rc.ipwatchd`
 
 When _ipwatchd_ is woken up, it runs the program passed to it on the command line, or passed to it via _launchd_ and the ChangeProgram key in the configuration file:
