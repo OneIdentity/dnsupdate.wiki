@@ -1,1 +1,0 @@
-[Troubleshooting common problems with Dynamic DNS](Troubleshooting)
