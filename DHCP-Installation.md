@@ -28,3 +28,53 @@ On AIX 4.3.3 systems and later, we edit the file `/etc/dhcpcd.ini`, and replace 
 `updateDNS "/opt/quest/sbin/dnsupdate '%.0s%.0s%s%.0s'"`
 
 The next time a DHCP lease is renewed, dnsupdate is run.
+
+### HP-UX
+We create an executable init script `/sbin/rc1.d/S321dnsupdate` with the following:
+```
+#!/bin/sh
+if test 0 -ne 0`/usr/sbin/ch_rc -l -p 'DHCP_ENABLE[0]'`
+then
+    addr=`/usr/sbin/ch_rc -l -p 'IP_ADDRESS[0]'`
+    case "$addr" in
+        *.*.*.*) /opt/quest/sbin/dnsupdate $addr;;
+    esac
+fi
+```
+This script is only invoked once, each reboot, because HP-UX's auto_parms assumes that leased addresses will not change. This is usually the case.
+
+### SuSE Linux
+We install the hook script `/etc/sysconfig/network/if-up.d/dnsupdate-vas`:
+```
+#!/bin/sh
+# usage: dnsupdate-vas <cfname> <interface> [-o <opt>...]
+test -f /etc/sysconfig/network/ifcfg-$1 &&
+. /etc/sysconfig/network/ifcfg-$1
+test x"$BOOTPROTO" = x"dhcp" || exit 0
+. /var/lib/dhcpcd/dhcpcd-$2.info || exit
+/opt/quest/sbin/dnsupdate "$IPADDR"
+```
+This script is executed the next time a DHCP lease is renewed.
+
+### Red Hat Linux (ISC DHCP)
+We create or edit the file `/etc/dhclient-exit-hooks` so it contains the following shell fragment:
+```
+case "$reason" in
+    BOUND|RENEW|REBIND|REBOOT)
+        /opt/quest/sbin/dnsupdate "$new_ip_address";;
+esac
+```
+This fragment is 'sourced' from another shell script, that is part of the system DHCP client software, the next time a DHCP lease is renewed.
+
+### macOS
+We install a daemon process (_ipwatchd_) which is woken by [Apple's System Configuration framework (SC)](https://developer.apple.com/documentation/systemconfiguration) when a network interface address is changed.
+
+Our _ipwatchd_ daemon is run at startup by placing a configuration file into the _/Library/LaunchDaemons_ directory and loading it with _launchctl_.
+`# launchctl load /Library/LaunchDaemons/com.quest.rc.ipwatchd.plist`
+`# launchctl start com.quest.rc.ipwatchd`
+
+When _ipwatchd_ is woken up, it runs the program passed to it on the command line, or passed to it via _launchd_ and the ChangeProgram key in the configuration file:
+```
+    <key>ChangeProgram</key>
+    <string>/opt/quest/sbin/dnsupdate</string>
+```
